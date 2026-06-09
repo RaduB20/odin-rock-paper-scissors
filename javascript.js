@@ -1,4 +1,4 @@
-console.log("Hello, World!")
+/* Get choices */
 
 function getComputerChoice() {
 	let ans = ''
@@ -16,14 +16,12 @@ function getComputerChoice() {
 	}
 	return ans
 }
-computerChoice = getComputerChoice()
 
-humanChoice = window.prompt("Enter your choice: 'rock', 'paper', or 'scissors");
+function getHumanChoice() {
+    return window.prompt("Enter your choice: 'rock', 'paper', or 'scissors");
+}
 
-let humanScore = 0
-let computerScore = 0
-
-function updateScores(humanChoice, computerChoice) {
+function playRound(humanChoice, computerChoice) {
     if (humanChoice == 'rock') {
         if (computerChoice == 'paper') return [0, 1]
         if (computerChoice == 'scissors') return [1, 0]
@@ -41,6 +39,30 @@ function updateScores(humanChoice, computerChoice) {
     }
 }
 
-[humanScore, computerScore] = updateScores(humanChoice, computerChoice)
 
-console.log(`Human: ${humanChoice}, Computer: ${computerChoice}, score: ${humanScore}, ${computerScore}`)
+function playGame() {
+    let ans = [0, 0]
+    let humanScore = 0
+    let computerScore = 0 
+    for (let i = 0; i < 5; i++) {
+        computerChoice = getComputerChoice()
+        humanChoice = getHumanChoice()
+        console.log(`Round ${i+1}: human - ${humanChoice}; computer - ${computerChoice}`)
+        let [h, c] = playRound(humanChoice, computerChoice)
+        humanScore += h
+        computerScore += c
+    }
+    return [humanScore, computerScore]
+}
+
+let [humanScore, computerScore] = playGame()
+
+console.log(`Score: Human - ${humanScore},  Computer - ${computerScore}`)
+let result = humanScore - computerScore
+if (result > 0) {
+    console.log('Human won!')
+} else if (result == 0) {
+    console.log('Tie!')
+} else {
+    console.log('Computer won!')
+}
